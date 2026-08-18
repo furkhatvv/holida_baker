@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holida Bakery — Zakaz asosida tortlar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --porcelain:#F7F3EC;
+    --porcelain-dim:#EEE7DA;
+    --ink:#231F1A;
+    --ink-soft:#655E52;
+    --berry:#9A2145;
+    --berry-deep:#701531;
+    --gold:#C68A2E;
+    --sage:#6F7C53;
+    --line:#DED4C2;
+    --card:#FFFFFF;
+    --cream-tint:#FBF8F2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    background:var(--porcelain);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  button{font:inherit;cursor:pointer;border:none;background:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.01em;}
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--berry); outline-offset:3px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(247,243,236,0.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
+  .logo{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;display:flex;align-items:center;gap:10px;}
+  .logo .mark{width:22px;height:22px;display:inline-block;}
+  .nav-links{display:flex;gap:34px;font-size:0.92rem;color:var(--ink-soft);}
+  .nav-links a{position:relative;padding:4px 0;transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--berry);transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:18px;}
+  .cart-btn{
+    position:relative;
+    display:flex; align-items:center; gap:8px;
+    border:1px solid var(--ink);
+    padding:9px 16px;
+    font-size:0.85rem;
+    transition:background .2s, color .2s;
+  }
+  .cart-btn:hover{background:var(--ink);color:var(--porcelain);}
+  .cart-count{
+    background:var(--berry); color:#fff;
+    font-family:'Space Mono',monospace; font-size:0.68rem;
+    min-width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    padding:0 4px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    display:grid; grid-template-columns:1.05fr 0.95fr;
+    align-items:center; gap:48px;
+    padding:80px 0 100px;
+    overflow:hidden;
+  }
+  .hero-blob{
+    position:absolute; top:-140px; right:-160px; width:520px; height:520px;
+    background:radial-gradient(circle at 30% 30%, #C9426A 0%, var(--berry) 45%, transparent 72%);
+    opacity:0.16; filter:blur(10px); z-index:0; pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--berry); display:flex; align-items:center; gap:10px; margin-bottom:22px; position:relative; z-index:1;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--berry);}
+  .hero h1{
+    position:relative; z-index:1;
+    font-size:clamp(2.7rem, 5.4vw, 4.6rem); line-height:0.98; max-width:13ch;
+  }
+  .hero h1 em{font-style:italic;color:var(--berry);font-weight:400;}
+  .hero p{position:relative;z-index:1;margin-top:26px;max-width:44ch;color:var(--ink-soft);font-size:1.06rem;}
+  .hero-actions{position:relative;z-index:1;display:flex;gap:16px;margin-top:38px;flex-wrap:wrap;}
+  .btn-primary{background:var(--ink);color:var(--porcelain);padding:16px 28px;font-size:0.94rem;font-weight:500;transition:background .2s;}
+  .btn-primary:hover{background:var(--berry);}
+  .btn-secondary{padding:16px 6px;font-size:0.94rem;border-bottom:1px solid var(--ink);transition:border-color .2s,color .2s;}
+  .btn-secondary:hover{color:var(--berry);border-color:var(--berry);}
+
+  .hero-figure{position:relative;z-index:1;animation:heroSettle 1s cubic-bezier(.2,.8,.2,1) both;}
+  .hero-photo{
+    position:relative; aspect-ratio:9/10;
+    background:linear-gradient(160deg, #F1E4E9 0%, var(--cream-tint) 55%, #EFE3D2 100%);
+    border:1px solid var(--line); overflow:hidden;
+  }
+  .hero-photo img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;display:block;animation:heroZoom 1.4s cubic-bezier(.2,.8,.2,1) both;}
+  .hero-photo .placeholder{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;}
+  .hero-photo .placeholder svg{width:64px;height:64px;opacity:0.35;}
+  .hero-photo .corner{position:absolute;width:18px;height:18px;z-index:3;border:1px solid var(--ink);opacity:0.55;pointer-events:none;}
+  .hero-photo .corner.tl{top:14px;left:14px;border-width:1px 0 0 1px;}
+  .hero-photo .corner.tr{top:14px;right:14px;border-width:1px 1px 0 0;}
+  .hero-photo .corner.bl{bottom:14px;left:14px;border-width:0 0 1px 1px;}
+  .hero-photo .corner.br{bottom:14px;right:14px;border-width:0 1px 1px 0;}
+  .price-badge{
+    position:absolute; z-index:4; bottom:18px; left:18px;
+    background:var(--berry); color:#fff;
+    font-family:'Space Mono',monospace; font-size:0.72rem;
+    padding:8px 14px;
+    opacity:0; animation:fadeUp .6s ease forwards; animation-delay:1s;
+  }
+  @keyframes heroSettle{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes heroZoom{from{transform:scale(1.06);}to{transform:scale(1);}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ---------- Marquee ---------- */
+  .marquee{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--ink); color:var(--porcelain);
+    overflow:hidden; white-space:nowrap; padding:16px 0;
+  }
+  .marquee-track{display:inline-block; animation:scroll 26s linear infinite;}
+  .marquee-track span{
+    font-family:'Fraunces',serif; font-style:italic; font-size:1.15rem;
+    margin:0 28px; color:var(--porcelain); opacity:0.85;
+  }
+  .marquee-track span.dot{font-family:'Space Mono',monospace;font-style:normal;color:var(--gold);opacity:1;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- Section shell ---------- */
+  section{padding:96px 0;border-top:1px solid var(--line);}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(1.9rem,3vw,2.6rem);}
+  .section-head .note{max-width:36ch;color:var(--ink-soft);font-size:0.95rem;}
+  .label{font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- Process ---------- */
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .process-step{background:var(--porcelain);padding:34px 26px 40px;transition:background .25s;}
+  .process-step:hover{background:var(--cream-tint);}
+  .process-step .num{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--berry);}
+  .process-step h3{font-size:1.25rem;margin-top:18px;margin-bottom:10px;font-weight:500;}
+  .process-step p{font-size:0.9rem;color:var(--ink-soft);}
+
+  /* ---------- Cakes / products ---------- */
+  .cake-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .cake-card{background:var(--card);border:1px solid var(--line);padding:26px 26px 24px;transition:border-color .25s, box-shadow .25s;}
+  .cake-card:hover{border-color:var(--ink);box-shadow:0 16px 36px -22px rgba(35,31,26,0.35);}
+  .cake-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;}
+  .cake-card h3{font-size:1.4rem;font-weight:500;}
+  .cake-card .price{font-family:'Space Mono',monospace;font-size:0.85rem;color:var(--berry);white-space:nowrap;}
+
+  .cake-photo{
+    position:relative; aspect-ratio:4/3; margin-bottom:18px;
+    background:linear-gradient(160deg, #F1E4E9 0%, var(--cream-tint) 55%, #EFE3D2 100%);
+    border:1px solid var(--line); overflow:hidden;
+  }
+  .cake-photo img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+  .cake-card:hover .cake-photo img{transform:scale(1.035);}
+  .cake-photo .placeholder{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;}
+  .cake-photo .placeholder svg{width:38px;height:38px;opacity:0.32;}
+  .cake-photo .corner{position:absolute;width:14px;height:14px;z-index:3;border:1px solid var(--ink);opacity:0.5;pointer-events:none;}
+  .cake-photo .corner.tl{top:8px;left:8px;border-width:1px 0 0 1px;}
+  .cake-photo .corner.tr{top:8px;right:8px;border-width:1px 1px 0 0;}
+  .cake-photo .corner.bl{bottom:8px;left:8px;border-width:0 0 1px 1px;}
+  .cake-photo .corner.br{bottom:8px;right:8px;border-width:0 1px 1px 0;}
+
+  .cake-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px dashed var(--line);}
+  .cake-meta div .mono{display:block;font-size:0.9rem;color:var(--ink);}
+  .cake-meta div .label{margin-bottom:4px;display:block;}
+  .cake-note{font-size:0.88rem;color:var(--ink-soft);margin-bottom:18px;}
+
+  .cake-order-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .qty-stepper{display:flex;align-items:center;border:1px solid var(--line);}
+  .qty-stepper button{width:34px;height:34px;font-size:1rem;color:var(--ink-soft);transition:background .2s,color .2s;}
+  .qty-stepper button:hover{background:var(--ink);color:var(--porcelain);}
+  .qty-stepper .qty-val{width:32px;text-align:center;font-family:'Space Mono',monospace;font-size:0.9rem;}
+  .btn-add{
+    background:var(--ink); color:var(--porcelain);
+    padding:11px 20px; font-size:0.86rem; font-weight:500;
+    display:flex; align-items:center; gap:8px;
+    transition:background .2s;
+  }
+  .btn-add:hover{background:var(--berry);}
+  .btn-add.added{background:var(--sage);}
+
+  /* ---------- Flavors ---------- */
+  .flavor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .flavor{background:var(--porcelain);padding:24px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:background .2s;}
+  .flavor:hover{background:var(--card);}
+  .flavor span:first-child{font-size:1rem;}
+  .flavor span.tag{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--sage);border:1px solid var(--sage);padding:3px 8px;white-space:nowrap;}
+
+  /* ---------- About ---------- */
+  .about{display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;align-items:center;}
+  .about-figure{
+    position:relative; aspect-ratio:4/5;
+    background:linear-gradient(160deg, #F1E4E9 0%, var(--cream-tint) 55%, #EFE3D2 100%);
+    border:1px solid var(--line); overflow:hidden;
+  }
+  .about-figure img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;display:block;}
+  .about-figure .placeholder{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;}
+  .about-figure .placeholder svg{width:52px;height:52px;opacity:0.3;}
+  .about-figure .corner{position:absolute;width:16px;height:16px;z-index:3;border:1px solid var(--ink);opacity:0.5;pointer-events:none;}
+  .about-figure .corner.tl{top:10px;left:10px;border-width:1px 0 0 1px;}
+  .about-figure .corner.tr{top:10px;right:10px;border-width:1px 1px 0 0;}
+  .about-figure .corner.bl{bottom:10px;left:10px;border-width:0 0 1px 1px;}
+  .about-figure .corner.br{bottom:10px;right:10px;border-width:0 1px 1px 0;}
+  .about h2{font-size:clamp(1.9rem,3vw,2.5rem);margin-bottom:22px;}
+  .about p{color:var(--ink-soft);margin-bottom:16px;max-width:52ch;}
+  .about-sig{margin-top:26px;font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:56px 0 40px;border-top:1px solid var(--line);}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;}
+  footer h4{font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;}
+  footer p, footer li{font-size:0.92rem;color:var(--ink-soft);}
+  footer li{margin-bottom:8px;}
+  footer li a:hover{color:var(--berry);}
+  .foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:0.78rem;color:var(--ink-soft);font-family:'Space Mono',monospace;flex-wrap:wrap;gap:10px;}
+
+  /* ---------- Floating cart bubble ---------- */
+  .cart-fab{
+    position:fixed; bottom:26px; right:26px; z-index:90;
+    width:60px; height:60px; border-radius:50%;
+    background:var(--ink); color:var(--porcelain);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 12px 30px -10px rgba(35,31,26,0.5);
+    transition:transform .2s, background .2s;
+  }
+  .cart-fab:hover{transform:scale(1.06);background:var(--berry);}
+  .cart-fab .badge{
+    position:absolute; top:-4px; right:-4px;
+    background:var(--berry); color:#fff;
+    font-family:'Space Mono',monospace; font-size:0.68rem;
+    min-width:20px; height:20px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--porcelain);
+  }
+  .cart-fab.empty .badge{display:none;}
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(35,31,26,0.45);
+    z-index:100; opacity:0; pointer-events:none; transition:opacity .3s;
+  }
+  .overlay.open{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:min(420px, 92vw);
+    background:var(--porcelain); z-index:101;
+    transform:translateX(100%); transition:transform .35s cubic-bezier(.2,.8,.2,1);
+    display:flex; flex-direction:column;
+    box-shadow:-20px 0 50px -20px rgba(0,0,0,0.3);
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line);}
+  .drawer-head h3{font-size:1.3rem;}
+  .drawer-close{width:34px;height:34px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:background .2s;}
+  .drawer-close:hover{background:var(--ink);color:var(--porcelain);}
+  .drawer-body{flex:1;overflow-y:auto;padding:20px 26px;}
+  .cart-empty{color:var(--ink-soft);font-size:0.92rem;text-align:center;padding:60px 0;}
+  .cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .cart-item-thumb{
+    width:64px;height:64px;flex-shrink:0;
+    background:linear-gradient(160deg,#F1E4E9,var(--cream-tint));
+    border:1px solid var(--line);
+  }
+  .cart-item-info{flex:1;}
+  .cart-item-info h4{font-family:'Fraunces',serif;font-size:1.02rem;font-weight:500;margin-bottom:4px;}
+  .cart-item-info .mono{font-size:0.8rem;color:var(--ink-soft);}
+  .cart-item-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+  .cart-item-actions .remove{font-size:0.78rem;color:var(--berry);text-decoration:underline;}
+  .drawer-foot{padding:22px 26px 28px;border-top:1px solid var(--line);}
+  .cart-subtotal{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:0.95rem;margin-bottom:16px;}
+  .btn-checkout{width:100%;background:var(--berry);color:#fff;padding:16px;font-size:0.95rem;font-weight:500;transition:background .2s;}
+  .btn-checkout:hover{background:var(--berry-deep);}
+  .btn-checkout:disabled{background:var(--line);color:var(--ink-soft);cursor:not-allowed;}
+
+  /* ---------- Checkout modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:110; background:rgba(35,31,26,0.55);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .3s;
+    padding:20px;
+  }
+  .modal-overlay.open{opacity:1;pointer-events:auto;}
+  .modal{
+    background:var(--porcelain); width:min(520px,100%); max-height:88vh; overflow-y:auto;
+    padding:36px 34px; position:relative;
+    transform:translateY(16px); transition:transform .3s;
+  }
+  .modal-overlay.open .modal{transform:translateY(0);}
+  .modal h3{font-size:1.6rem;margin-bottom:8px;}
+  .modal .note{color:var(--ink-soft);font-size:0.9rem;margin-bottom:26px;}
+  .modal-close{position:absolute;top:22px;right:22px;width:32px;height:32px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:background .2s;}
+  .modal-close:hover{background:var(--ink);color:var(--porcelain);}
+  .field{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+  .field label{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;color:var(--ink-soft);text-transform:uppercase;}
+  .field input, .field select, .field textarea{
+    background:var(--card); border:1px solid var(--line);
+    padding:12px 14px; font-family:'Inter',sans-serif; font-size:0.96rem;
+    transition:border-color .2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--berry);}
+  .field textarea{resize:vertical;min-height:70px;}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .modal-summary{background:var(--card);border:1px solid var(--line);padding:16px 18px;margin-bottom:22px;font-size:0.88rem;}
+  .modal-summary-row{display:flex;justify-content:space-between;padding:4px 0;}
+  .modal-summary-row.total{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;font-family:'Space Mono',monospace;}
+  .btn-confirm{width:100%;background:var(--ink);color:var(--porcelain);padding:16px;font-size:0.95rem;font-weight:500;transition:background .2s;}
+  .btn-confirm:hover{background:var(--berry);}
+
+  .success-view{text-align:center;padding:20px 0;}
+  .success-view .check{
+    width:56px;height:56px;border-radius:50%;border:1.5px solid var(--berry);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 20px;
+  }
+  .success-view h3{margin-bottom:10px;}
+  .success-view p{color:var(--ink-soft);font-size:0.92rem;margin-bottom:6px;}
+  .success-view .order-id{font-family:'Space Mono',monospace;color:var(--berry);font-size:0.95rem;margin:14px 0 24px;}
+  .btn-close-success{background:var(--ink);color:var(--porcelain);padding:14px 26px;font-size:0.9rem;}
+  .btn-close-success:hover{background:var(--berry);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .hero{grid-template-columns:1fr;padding-top:52px;}
+    .hero-figure{order:-1;max-width:340px;margin:0 auto 8px;}
+    .hero-blob{width:340px;height:340px;top:-100px;right:-120px;}
+    .process{grid-template-columns:1fr 1fr;}
+    .cake-grid{grid-template-columns:1fr;}
+    .flavor-grid{grid-template-columns:1fr 1fr;}
+    .about{grid-template-columns:1fr;}
+    .about-figure{max-width:280px;margin:0 auto;}
+    .foot-grid{grid-template-columns:1fr;gap:28px;}
+    .nav-links{display:none;}
+  }
+  @media (max-width: 560px){
+    .wrap{padding:0 20px;}
+    .process{grid-template-columns:1fr;}
+    .flavor-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+    .row-2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 18h16M5 18v-3.5c0-1.5 1-2.5 2.5-2.5h9c1.5 0 2.5 1 2.5 2.5V18M7 12V9c0-.8.7-1.5 1.5-1.5h7c.8 0 1.5.7 1.5 1.5v3" stroke="#231F1A" stroke-width="1.3"/>
+        <circle cx="12" cy="5.5" r="1.3" fill="#9A2145"/>
+      </svg>
+      Holida Bakery
+    </div>
+    <nav class="nav-links">
+      <a href="#jarayon">Jarayon</a>
+      <a href="#tortlar">Tortlar</a>
+      <a href="#tamlar">Ta'mlar</a>
+      <a href="#biz-haqimizda">Biz haqimizda</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" id="cart-open-btn" aria-label="Savatni ochish">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="21" r="1.3" fill="currentColor"/><circle cx="17" cy="21" r="1.3" fill="currentColor"/></svg>
+        Savat
+        <span class="cart-count mono" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero wrap" style="border-top:none;padding-top:52px;">
+    <div class="hero-blob"></div>
+    <div>
+      <div class="eyebrow">Buyurtma asosida tortlar</div>
+      <h1>Har bir tort — <em>o'lchovi aniq.</em></h1>
+      <p>To'y, tug'ilgan kun va har qanday bayram uchun individual tortlar. Tanlang, savatga qo'shing va shu yerning o'zidan buyurtma bering — biz qolganini bajaramiz.</p>
+      <div class="hero-actions">
+        <a href="#tortlar" class="btn-primary">Tortlarni ko'rish</a>
+        <a href="#jarayon" class="btn-secondary">Qanday ishlaymiz →</a>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <div class="hero-photo">
+        <img src="images/hero-cake.jpg" alt="Holida Bakery imzoli torti" onerror="this.style.display='none'">
+        <div class="placeholder">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 18h16M5 18v-3.5c0-1.5 1-2.5 2.5-2.5h9c1.5 0 2.5 1 2.5 2.5V18M7 12V9c0-.8.7-1.5 1.5-1.5h7c.8 0 1.5.7 1.5 1.5v3" stroke="#231F1A" stroke-width="1"/></svg>
+        </div>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <span class="price-badge mono">3 QAVAT · 60 KISHIGA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Vanil</span><span class="dot">•</span>
+      <span>Shokolad stout</span><span class="dot">•</span>
+      <span>Pista-atirgul</span><span class="dot">•</span>
+      <span>Limon-zaytun</span><span class="dot">•</span>
+      <span>Tuzli karamel</span><span class="dot">•</span>
+      <span>Espresso</span><span class="dot">•</span>
+      <span>Vanil</span><span class="dot">•</span>
+      <span>Shokolad stout</span><span class="dot">•</span>
+      <span>Pista-atirgul</span><span class="dot">•</span>
+      <span>Limon-zaytun</span><span class="dot">•</span>
+      <span>Tuzli karamel</span><span class="dot">•</span>
+      <span>Espresso</span><span class="dot">•</span>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <section id="jarayon">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Tort qanday tayyorlanadi</h2>
+        <p class="note">To'rt qadam, har safar bir xil tartibda — birinchi eskizdan oxirgi bo'lakkacha.</p>
+      </div>
+      <div class="process reveal">
+        <div class="process-step">
+          <div class="num mono">01</div>
+          <h3>Maslahat</h3>
+          <p>Sana, mehmonlar soni va g'oyangizni ayting. Onlayn yoki do'konda, 15 daqiqa.</p>
+        </div>
+        <div class="process-step">
+          <div class="num mono">02</div>
+          <h3>Dizayn</h3>
+          <p>Qavatlar, bezak va ta'm birikmalarini chizib, tasdiqlash uchun yuboramiz.</p>
+        </div>
+        <div class="process-step">
+          <div class="num mono">03</div>
+          <h3>Pishirish</h3>
+          <p>Tadbirdan 48–72 soat oldin yangi tayyorlanadi. Muzlatkichsiz, qisqartmasiz.</p>
+        </div>
+        <div class="process-step">
+          <div class="num mono">04</div>
+          <h3>Yetkazib berish</h3>
+          <p>Manzilingizga yetkazib beramiz va joylashtiramiz, yoki o'zingiz olib ketasiz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAKES / PRODUCTS -->
+  <section id="tortlar">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Tortlarni tanlang</h2>
+        <p class="note">Har biri sizning sanangiz va mehmonlar soniga moslab tayyorlanadi.</p>
+      </div>
+
+      <div class="cake-grid reveal" id="cake-grid">
+        <!-- Cards injected/kept in HTML with data attributes for cart -->
+
+        <div class="cake-card" data-id="dune" data-name="The Dune" data-price="1800000">
+          <div class="cake-card-top">
+            <h3>The Dune</h3>
+            <span class="price mono">1 800 000 so'm</span>
+          </div>
+          <div class="cake-photo">
+            <img src="images/the-dune.jpg" alt="The Dune tort" onerror="this.style.display='none'">
+            <div class="placeholder"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18h16M5 18v-3.5c0-1.5 1-2.5 2.5-2.5h9c1.5 0 2.5 1 2.5 2.5V18M7 12V9c0-.8.7-1.5 1.5-1.5h7c.8 0 1.5.7 1.5 1.5v3" stroke="#231F1A" stroke-width="1"/></svg></div>
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          </div>
+          <div class="cake-meta">
+            <div><span class="label">Qavat</span><span class="mono">3</span></div>
+            <div><span class="label">Kishiga</span><span class="mono">60</span></div>
+            <div><span class="label">Ta'm</span><span class="mono">Vanil</span></div>
+          </div>
+          <p class="cake-note">To'y torti, mat kremli bezak, qumtosh rangida.</p>
+          <div class="cake-order-row">
+            <div class="qty-stepper">
+              <button type="button" class="qty-minus" aria-label="Kamaytirish">–</button>
+              <span class="qty-val mono">1</span>
+              <button type="button" class="qty-plus" aria-label="Ko'paytirish">+</button>
+            </div>
+            <button type="button" class="btn-add">Savatga qo'shish</button>
+          </div>
+        </div>
+
+        <div class="cake-card" data-id="noir" data-name="Noir" data-price="1200000">
+          <div class="cake-card-top">
+            <h3>Noir</h3>
+            <span class="price mono">1 200 000 so'm</span>
+          </div>
+          <div class="cake-photo">
+            <img src="images/noir.jpg" alt="Noir tort" onerror="this.style.display='none'">
+            <div class="placeholder"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18h16M5 18v-3.5c0-1.5 1-2.5 2.5-2.5h9c1.5 0 2.5 1 2.5 2.5V18M7 12V9c0-.8.7-1.5 1.5-1.5h7c.8 0 1.5.7 1.5 1.5v3" stroke="#231F1A" stroke-width="1"/></svg></div>
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          </div>
+          <div class="cake-meta">
+            <div><span class="label">Qavat</span><span class="mono">2</span></div>
+            <div><span class="label">Kishiga</span><span class="mono">40</span></div>
+            <div><span class="label">Ta'm</span><span class="mono">Shokolad stout</span></div>
+          </div>
+          <p class="cake-note">Tug'ilgan kun torti, qora ganash va espresso markazi.</p>
+          <div class="cake-order-row">
+            <div class="qty-stepper">
+              <button type="button" class="qty-minus" aria-label="Kamaytirish">–</button>
+              <span class="qty-val mono">1</span>
+              <button type="button" class="qty-plus" aria-label="Ko'paytirish">+</button>
+            </div>
+            <button type="button" class="btn-add">Savatga qo'shish</button>
+          </div>
+        </div>
+
+        <div class="cake-card" data-id="citrus" data-name="Citrus Line" data-price="650000">
+          <div class="cake-card-top">
+            <h3>Citrus Line</h3>
+            <span class="price mono">650 000 so'm</span>
+          </div>
+          <div class="cake-photo">
+            <img src="images/citrus-line.jpg" alt="Citrus Line tort" onerror="this.style.display='none'">
+            <div class="placeholder"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18h16M5 18v-3.5c0-1.5 1-2.5 2.5-2.5h9c1.5 0 2.5 1 2.5 2.5V18M7 12V9c0-.8.7-1.5 1.5-1.5h7c.8 0 1.5.7 1.5 1.5v3" stroke="#231F1A" stroke-width="1"/></svg></div>
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          </div>
+          <div class="cake-meta">
+            <div><span class="label">Qavat</span><span class="mono">1</span></div>
+            <div><span class="label">Kishiga</span><span class="mono">20</span></div>
+            <div><span class="label">Ta'm</span><span class="mono">Limon-zaytun</span></div>
+          </div>
+          <p class="cake-note">Kichik yig'ilish uchun, oq gul suvi glazuri bilan.</p>
+          <div class="cake-order-row">
+            <div class="qty-stepper">
+              <button type="button" class="qty-minus" aria-label="Kamaytirish">–</button>
+              <span class="qty-val mono">1</span>
+              <button type="button" class="qty-plus" aria-label="Ko'paytirish">+</button>
+            </div>
+            <button type="button" class="btn-add">Savatga qo'shish</button>
+          </div>
+        </div>
+
+        <div class="cake-card" data-id="wildflower" data-name="Wildflower" data-price="2600000">
+          <div class="cake-card-top">
+            <h3>Wildflower</h3>
+            <span class="price mono">2 600 000 so'm</span>
+          </div>
+          <div class="cake-photo">
+            <img src="images/wildflower.jpg" alt="Wildflower tort" onerror="this.style.display='none'">
+            <div class="placeholder"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18h16M5 18v-3.5c0-1.5 1-2.5 2.5-2.5h9c1.5 0 2.5 1 2.5 2.5V18M7 12V9c0-.8.7-1.5 1.5-1.5h7c.8 0 1.5.7 1.5 1.5v3" stroke="#231F1A" stroke-width="1"/></svg></div>
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          </div>
+          <div class="cake-meta">
+            <div><span class="label">Qavat</span><span class="mono">4</span></div>
+            <div><span class="label">Kishiga</span><span class="mono">90</span></div>
+            <div><span class="label">Ta'm</span><span class="mono">Pista-atirgul</span></div>
+          </div>
+          <p class="cake-note">To'y torti, qo'lda ishlangan gullar, pushti-yashil ranglarda.</p>
+          <div class="cake-order-row">
+            <div class="qty-stepper">
+              <button type="button" class="qty-minus" aria-label="Kamaytirish">–</button>
+              <span class="qty-val mono">1</span>
+              <button type="button" class="qty-plus" aria-label="Ko'paytirish">+</button>
+            </div>
+            <button type="button" class="btn-add">Savatga qo'shish</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FLAVORS -->
+  <section id="tamlar">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Ta'mlar ro'yxati</h2>
+        <p class="note">Qavatlarni turli ta'mlar bilan aralashtirishingiz mumkin. Mavsumiy ta'mlar har necha oyda yangilanadi.</p>
+      </div>
+      <div class="flavor-grid reveal">
+        <div class="flavor"><span>Vanil</span><span class="tag mono">Klassik</span></div>
+        <div class="flavor"><span>Sariyog'li karamel</span><span class="tag mono">Imzoli</span></div>
+        <div class="flavor"><span>Shokolad stout</span><span class="tag mono">To'yimli</span></div>
+        <div class="flavor"><span>Pista-atirgul</span><span class="tag mono">Imzoli</span></div>
+        <div class="flavor"><span>Limon-zaytun</span><span class="tag mono">Yengil</span></div>
+        <div class="flavor"><span>Tuzli karamel</span><span class="tag mono">Klassik</span></div>
+        <div class="flavor"><span>Espresso</span><span class="tag mono">To'yimli</span></div>
+        <div class="flavor"><span>Oq gul suvi</span><span class="tag mono">Yengil</span></div>
+        <div class="flavor"><span>Mavsumiy meva</span><span class="tag mono">Aylanma</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="biz-haqimizda">
+    <div class="wrap about">
+      <div class="about-figure reveal">
+        <img src="images/about-baker.jpg" alt="Holida Bakery oshpazi ish boshida" onerror="this.style.display='none'">
+        <div class="placeholder"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18h16M5 18v-3.5c0-1.5 1-2.5 2.5-2.5h9c1.5 0 2.5 1 2.5 2.5V18M7 12V9c0-.8.7-1.5 1.5-1.5h7c.8 0 1.5.7 1.5 1.5v3" stroke="#231F1A" stroke-width="1"/></svg></div>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      </div>
+      <div class="reveal">
+        <div class="label" style="margin-bottom:14px;">Bizning tarix</div>
+        <h2>Bitta oshpaz, bitta pech, hech qanday qisqartma yo'q.</h2>
+        <p>Holida Bakery kichik oshxonada, qo'shnilar uchun tug'ilgan kun tortlari pishirishdan boshlangan. Bugun biz to'y, tug'ilgan kun va har qanday bayram uchun individual tortlar tayyorlaymiz — lekin yondashuvimiz o'zgarmagan: har bir tort avval chiziladi, keyin o'sha o'lchamga aniq moslab, tadbirdan bir necha kun oldin yangi pishiriladi.</p>
+        <p>Har bir tortga to'liq e'tibor berish uchun haftasiga cheklangan sondagi buyurtma qabul qilamiz.</p>
+        <div class="about-sig">— Holida Bakery jamoasi</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Holida Bakery</h4>
+        <p style="max-width:36ch;">To'y, tug'ilgan kun va har qanday bayram uchun individual tortlar — o'lchovi aniq, yangi pishirilgan.</p>
+      </div>
+      <div>
+        <h4>Manzil</h4>
+        <ul>
+          <li>Toshkent sh.</li>
+          <li>Har kuni 9:00–19:00</li>
+          <li><a href="#tortlar">Buyurtma berish →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Aloqa</h4>
+        <ul>
+          <li><a href="tel:+998901234567">+998 90 123 45 67</a></li>
+          <li><a href="mailto:hello@holidabakery.uz">hello@holidabakery.uz</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HOLIDA BAKERY</span>
+      <span>QO'LDA TAYYORLANADI</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating cart bubble -->
+<button class="cart-fab empty" id="cart-fab" aria-label="Savat">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="21" r="1.3" fill="currentColor"/><circle cx="17" cy="21" r="1.3" fill="currentColor"/></svg>
+  <span class="badge mono" id="fab-count">0</span>
+</button>
+
+<!-- Cart drawer -->
+<div class="overlay" id="cart-overlay"></div>
+<aside class="drawer" id="cart-drawer">
+  <div class="drawer-head">
+    <h3>Savat</h3>
+    <button class="drawer-close" id="drawer-close" aria-label="Yopish">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body">
+    <div class="cart-empty">Savatingiz hozircha bo'sh.<br>Tort tanlab, "Savatga qo'shish" tugmasini bosing.</div>
+  </div>
+  <div class="drawer-foot">
+    <div class="cart-subtotal"><span>Jami</span><span id="cart-subtotal">0 so'm</span></div>
+    <button class="btn-checkout" id="checkout-btn" disabled>Buyurtmani rasmiylashtirish</button>
+  </div>
+</aside>
+
+<!-- Checkout modal -->
+<div class="modal-overlay" id="checkout-overlay">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Yopish">✕</button>
+
+    <div id="checkout-form-view">
+      <h3>Buyurtmani rasmiylashtirish</h3>
+      <p class="note">Ma'lumotlaringizni qoldiring — tez orada siz bilan bog'lanamiz.</p>
+
+      <div class="modal-summary" id="modal-summary"></div>
+
+      <form id="checkout-form">
+        <div class="field">
+          <label for="c-name">Ism familiya</label>
+          <input type="text" id="c-name" required placeholder="Dilnoza Karimova">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="c-phone">Telefon</label>
+            <input type="tel" id="c-phone" required placeholder="+998 90 123 45 67">
+          </div>
+          <div class="field">
+            <label for="c-date">Tadbir sanasi</label>
+            <input type="date" id="c-date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-address">Yetkazib berish manzili</label>
+          <input type="text" id="c-address" placeholder="Toshkent, ... tuman" required>
+        </div>
+        <div class="field">
+          <label for="c-note">Qo'shimcha izoh</label>
+          <textarea id="c-note" placeholder="Rang, bezak, allergiyalar va h.k."></textarea>
+        </div>
+        <button type="submit" class="btn-confirm">Buyurtmani tasdiqlash</button>
+      </form>
+    </div>
+
+    <div id="checkout-success-view" class="success-view" style="display:none;">
+      <div class="check">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9A2145" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3>Buyurtma qabul qilindi!</h3>
+      <p>Tez orada siz bilan bog'lanamiz va tafsilotlarni aniqlashtiramiz.</p>
+      <div class="order-id mono" id="order-id-display">#ZAKAZ-0000</div>
+      <button class="btn-close-success" id="success-close">Yopish</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ---------- Scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---------- Cart state (in-memory for this session) ----------
+  let cart = {}; // { id: { name, price, qty } }
+
+  function formatSom(n){
+    return n.toLocaleString('ru-RU').replace(/,/g,' ') + " so'm";
+  }
+
+  function updateCartUI(){
+    const items = Object.entries(cart);
+    const totalQty = items.reduce((sum,[,it])=>sum+it.qty,0);
+    const subtotal = items.reduce((sum,[,it])=>sum+it.qty*it.price,0);
+
+    document.getElementById('cart-count').textContent = totalQty;
+    document.getElementById('fab-count').textContent = totalQty;
+    document.getElementById('cart-fab').classList.toggle('empty', totalQty===0);
+    document.getElementById('cart-subtotal').textContent = formatSom(subtotal);
+    document.getElementById('checkout-btn').disabled = totalQty===0;
+
+    const body = document.getElementById('drawer-body');
+    if(items.length===0){
+      body.innerHTML = '<div class="cart-empty">Savatingiz hozircha bo\'sh.<br>Tort tanlab, "Savatga qo\'shish" tugmasini bosing.</div>';
+      return;
+    }
+    body.innerHTML = items.map(([id,it])=>`
+      <div class="cart-item" data-id="${id}">
+        <div class="cart-item-thumb"></div>
+        <div class="cart-item-info">
+          <h4>${it.name}</h4>
+          <span class="mono">${formatSom(it.price)}</span>
+          <div class="cart-item-actions">
+            <div class="qty-stepper">
+              <button type="button" class="c-minus" aria-label="Kamaytirish">–</button>
+              <span class="qty-val mono">${it.qty}</span>
+              <button type="button" class="c-plus" aria-label="Ko'paytirish">+</button>
+            </div>
+            <span class="remove">O'chirish</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    body.querySelectorAll('.cart-item').forEach(el=>{
+      const id = el.dataset.id;
+      el.querySelector('.c-plus').addEventListener('click', ()=>{ cart[id].qty++; updateCartUI(); });
+      el.querySelector('.c-minus').addEventListener('click', ()=>{
+        cart[id].qty--;
+        if(cart[id].qty<=0) delete cart[id];
+        updateCartUI();
+      });
+      el.querySelector('.remove').addEventListener('click', ()=>{ delete cart[id]; updateCartUI(); });
+    });
+  }
+
+  // ---------- Product card qty steppers + add to cart ----------
+  document.querySelectorAll('.cake-card').forEach(card=>{
+    const id = card.dataset.id;
+    const name = card.dataset.name;
+    const price = parseInt(card.dataset.price,10);
+    const qtyVal = card.querySelector('.qty-val');
+    const addBtn = card.querySelector('.btn-add');
+    let localQty = 1;
+
+    card.querySelector('.qty-plus').addEventListener('click', ()=>{
+      localQty++; qtyVal.textContent = localQty;
+    });
+    card.querySelector('.qty-minus').addEventListener('click', ()=>{
+      if(localQty>1){ localQty--; qtyVal.textContent = localQty; }
+    });
+    addBtn.addEventListener('click', ()=>{
+      if(cart[id]) cart[id].qty += localQty;
+      else cart[id] = { name, price, qty: localQty };
+      updateCartUI();
+
+      addBtn.textContent = "Qo'shildi ✓";
+      addBtn.classList.add('added');
+      setTimeout(()=>{ addBtn.textContent = "Savatga qo'shish"; addBtn.classList.remove('added'); }, 1300);
+
+      localQty = 1; qtyVal.textContent = 1;
+    });
+  });
+
+  // ---------- Drawer open/close ----------
+  const drawer = document.getElementById('cart-drawer');
+  const overlay = document.getElementById('cart-overlay');
+  function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+
+  document.getElementById('cart-open-btn').addEventListener('click', openDrawer);
+  document.getElementById('cart-fab').addEventListener('click', openDrawer);
+  document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  // ---------- Checkout modal ----------
+  const checkoutOverlay = document.getElementById('checkout-overlay');
+  const formView = document.getElementById('checkout-form-view');
+  const successView = document.getElementById('checkout-success-view');
+
+  function openCheckout(){
+    const items = Object.entries(cart);
+    if(items.length===0) return;
+    const subtotal = items.reduce((sum,[,it])=>sum+it.qty*it.price,0);
+    const summary = document.getElementById('modal-summary');
+    summary.innerHTML = items.map(([id,it])=>`
+      <div class="modal-summary-row"><span>${it.name} × ${it.qty}</span><span>${formatSom(it.qty*it.price)}</span></div>
+    `).join('') + `<div class="modal-summary-row total"><span>Jami</span><span>${formatSom(subtotal)}</span></div>`;
+
+    formView.style.display = 'block';
+    successView.style.display = 'none';
+    closeDrawer();
+    checkoutOverlay.classList.add('open');
+  }
+  function closeCheckout(){ checkoutOverlay.classList.remove('open'); }
+
+  document.getElementById('checkout-btn').addEventListener('click', openCheckout);
+  document.getElementById('modal-close').addEventListener('click', closeCheckout);
+  checkoutOverlay.addEventListener('click', (e)=>{ if(e.target===checkoutOverlay) closeCheckout(); });
+
+  // ---------- Email delivery (Formspree) ----------
+  // 1) Create a free form at https://formspree.io
+  // 2) Paste your endpoint below, e.g. "https://formspree.io/f/abcdwxyz"
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/xvkpvzzw";
+
+  document.getElementById('checkout-form').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const items = Object.entries(cart);
+    const subtotal = items.reduce((sum,[,it])=>sum+it.qty*it.price,0);
+    const orderId = '#ZAKAZ-' + Math.floor(1000 + Math.random()*9000);
+
+    const orderLines = items.map(([,it])=>`${it.name} × ${it.qty} — ${formatSom(it.qty*it.price)}`).join('\n');
+
+    const payload = {
+      _subject: `Yangi buyurtma ${orderId} — Holida Bakery`,
+      order_id: orderId,
+      name: document.getElementById('c-name').value,
+      phone: document.getElementById('c-phone').value,
+      event_date: document.getElementById('c-date').value,
+      address: document.getElementById('c-address').value,
+      note: document.getElementById('c-note').value,
+      order_items: orderLines,
+      total: formatSom(subtotal)
+    };
+
+    const submitBtn = this.querySelector('.btn-confirm');
+    const originalLabel = submitBtn.textContent;
+    submitBtn.textContent = 'Yuborilmoqda...';
+    submitBtn.disabled = true;
+
+    const formEl = this;
+
+    if(FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')){
+      // Endpoint not configured yet — show success locally so the flow still works while testing.
+      console.warn('FORMSPREE_ENDPOINT sozlanmagan. Buyurtma email orqali yuborilmadi.');
+      finishOrder(orderId);
+      return;
+    }
+
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(res => {
+      if(res.ok){ finishOrder(orderId); }
+      else { throw new Error('Server xatosi'); }
+    })
+    .catch(() => {
+      submitBtn.textContent = originalLabel;
+      submitBtn.disabled = false;
+      alert("Buyurtmani yuborishda xatolik yuz berdi. Iltimos, qayta urinib ko'ring yoki bizga to'g'ridan-to'g'ri qo'ng'iroq qiling.");
+    });
+
+    function finishOrder(orderId){
+      document.getElementById('order-id-display').textContent = orderId;
+      formView.style.display = 'none';
+      successView.style.display = 'block';
+      cart = {};
+      updateCartUI();
+      formEl.reset();
+      submitBtn.textContent = originalLabel;
+      submitBtn.disabled = false;
+    }
+  });
+  document.getElementById('success-close').addEventListener('click', closeCheckout);
+
+  updateCartUI();
+</script>
+
+</body>
+</html>
